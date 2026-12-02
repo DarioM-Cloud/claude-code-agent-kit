@@ -1,0 +1,19 @@
+# Tool configuration only: the kit is a set of files to copy, not an installable package.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["data_shield", "backup_before_write", "status_line", "context_reminders",
+                     "validate_agents"]

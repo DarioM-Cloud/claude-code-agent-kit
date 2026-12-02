@@ -1,0 +1,37 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "python -I \"$HOME/.claude/hooks/status_line.py\""
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python -I \"$HOME/.claude/hooks/context_reminders.py\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit|mcp__.*__(create|update|add|edit|reply).*",
+        "hooks": [
+          { "type": "command", "command": "python -I \"$HOME/.claude/hooks/data_shield.py\"", "timeout": 15, "statusMessage": "Data shield" }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "python -I \"$HOME/.claude/hooks/backup_before_write.py\"", "timeout": 15 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__.*__(create|update|add|edit|move|transition|reply).*",
+        "hooks": [
+          { "type": "command", "command": "python -I \"$HOME/.claude/hooks/context_reminders.py\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
